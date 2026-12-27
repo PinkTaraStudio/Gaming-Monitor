@@ -1,0 +1,31 @@
+<Window x:Class="PinkTara.GamingMonitor.Views.TaskbarStripWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True" ShowActivated="False"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Height="34"
+        Width="360">
+    <Window.Resources>
+        <ControlTemplate x:Key="TaskbarIndicatorTemplate" TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    Padding="{TemplateBinding Padding}"
+                    SnapsToDevicePixels="True">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  RecognizesAccessKey="True"/>
+            </Border>
+        </ControlTemplate>
+    </Window.Resources>
+    <Border x:Name="RootBorder"
+            CornerRadius="0"
+            Padding="4,2"
+            Background="Transparent"
+            BorderThickness="0">
+        <StackPanel x:Name="IndicatorsPanel"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center" HorizontalAlignment="Right" />
+    </Border>
+</Window>

@@ -1,0 +1,118 @@
+<Window x:Class="PinkTara.GamingMonitor.Views.TaskbarFlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:PinkTara.GamingMonitor.Services"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Width="370"
+        Height="490">
+    <Border x:Name="FlyoutRoot"
+            CornerRadius="16"
+            Padding="14"
+            Background="#EE0B0C12"
+            BorderBrush="#33FFFFFF"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="PINKTARA STUDIO"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ActBrush}" />
+                    <TextBlock x:Name="TitleText"
+                               Text="{loc:T 'Resumen rápido del sistema'}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="{loc:T 'Abrir app'}"
+                        Click="OnOpenFullClick"
+                        Padding="12,6"
+                        Background="{DynamicResource ActBrush}"
+                        Foreground="{DynamicResource ActInk}"
+                        BorderThickness="0"
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        Cursor="Hand" />
+            </Grid>
+
+            <!-- Quick Hardware Grid -->
+            <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,12">
+                <Border x:Name="CpuCard" Background="{DynamicResource SheetBrush}" CornerRadius="10" Padding="8,10" Margin="0,0,6,0" BorderBrush="#1FFFFFFF" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="CPU" FontSize="11" Foreground="#94A3B8" />
+                        <TextBlock x:Name="CpuMetricText" Text="—" FontSize="12.5" FontWeight="Bold" Foreground="White" Margin="0,2,0,0" />
+                        <TextBlock x:Name="CpuSubText" Text="—" FontSize="10" Foreground="#94A3B8" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="GpuCard" Background="{DynamicResource SheetBrush}" CornerRadius="10" Padding="8,10" Margin="0,0,6,0" BorderBrush="#1FFFFFFF" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T 'GPU y VRAM'}" FontSize="11" Foreground="#94A3B8" />
+                        <TextBlock x:Name="GpuMetricText" Text="—" FontSize="12.5" FontWeight="Bold" Foreground="White" Margin="0,2,0,0" />
+                        <TextBlock x:Name="GpuSubText" Text="—" FontSize="10" Foreground="#94A3B8" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="RamCard" Background="{DynamicResource SheetBrush}" CornerRadius="10" Padding="8,10" Margin="0,0,0,0" BorderBrush="#1FFFFFFF" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T 'Memoria RAM'}" FontSize="11" Foreground="#94A3B8" />
+                        <TextBlock x:Name="RamMetricText" Text="—" FontSize="12.5" FontWeight="Bold" Foreground="White" Margin="0,2,0,0" />
+                        <TextBlock x:Name="RamSubText" Text="—" FontSize="10" Foreground="#94A3B8" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Scrollable Processes + Wireless Batteries -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,11">
+                        <Button x:Name="AllTab" Content="{loc:T 'Todo'}" Tag="todo" Click="OnTab" Style="{StaticResource GlassSecondaryButtonStyle}" Margin="0,0,5,0"/>
+                        <Button x:Name="ProcessTab" Content="{loc:T 'Procesos CPU'}" Tag="cpu" Click="OnTab" Style="{StaticResource GlassSecondaryButtonStyle}" Margin="0,0,5,0"/>
+                        <Button x:Name="DeviceTab" Content="{loc:T 'Dispositivos'}" Tag="bateria" Click="OnTab" Style="{StaticResource GlassSecondaryButtonStyle}"/>
+                      </StackPanel>
+                    <TextBlock x:Name="ProcessHeading" Text="{loc:T 'Procesos activos (CPU y RAM)'}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="#E2E8F0"
+                               Margin="0,0,0,6" />
+                    <Border x:Name="ProcessSection" Background="{DynamicResource SheetBrush}" CornerRadius="10" Padding="8" BorderBrush="#1AFFFFFF" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel x:Name="ProcessesPanel" />
+                    </Border>
+
+                    <TextBlock x:Name="DeviceHeading" Text="{loc:T 'Batería de dispositivos'}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="#E2E8F0"
+                               Margin="0,0,0,6" />
+                    <Border x:Name="DeviceSection" Background="{DynamicResource SheetBrush}" CornerRadius="10" Padding="8" BorderBrush="#1AFFFFFF" BorderThickness="1">
+                        <StackPanel x:Name="DevicesPanel" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <TextBlock Grid.Row="3"
+                       Text="{loc:T 'PinkTara Studio · Lecturas de este equipo'}"
+                       FontSize="10"
+                       Foreground="#64748B"
+                       HorizontalAlignment="Center"
+                       Margin="0,10,0,0" />
+        </Grid>
+    </Border>
+</Window>

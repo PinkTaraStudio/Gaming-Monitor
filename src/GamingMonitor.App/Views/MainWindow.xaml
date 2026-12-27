@@ -1,0 +1,53 @@
+<Window x:Class="PinkTara.GamingMonitor.Views.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:PinkTara.GamingMonitor.Services"
+ Title="Gaming Monitor · PinkTara Studio" Width="1550" Height="860" MinWidth="1000" MinHeight="620"
+ WindowStartupLocation="CenterScreen" Background="#09090B" Foreground="#F5F5F7" FontFamily="Segoe UI Variable Text, Segoe UI" TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True">
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="235"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border x:Name="SidebarBorder" Background="#0B0D12" BorderBrush="#222329" BorderThickness="0,0,1,0" Padding="17,15">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+     <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+      <Border Width="34" Height="34" CornerRadius="9" BorderBrush="{DynamicResource ActChipEdge}" Background="{DynamicResource ActChip}" BorderThickness="1" Margin="0,0,12,0">
+       <Path Data="M 0,7 L 4,7 6,3 9,11 12,5 15,7 19,7" Stroke="{DynamicResource ActBrush}" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <StackPanel><TextBlock x:Name="StudioBrandText" Text="PinkTara Studio" HorizontalAlignment="Left" FontSize="11" Foreground="#EC4899"/>
+       <TextBlock x:Name="AppBrandText" Text="Gaming Monitor" FontSize="17" FontWeight="Bold" Foreground="#F6F5F7"/></StackPanel>
+     </StackPanel>
+     <Border Height="1" Margin="0,0,0,17" Background="#222329"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <Button x:Name="UpdateBtn" Content="{loc:T 'Actualizar'}" ToolTip="{loc:T 'Cierra el programa y lo vuelve a abrir'}" Click="UpdateBtn_Click" Style="{StaticResource GlassSecondaryButtonStyle}" Margin="0,0,0,8"/>
+     <Button x:Name="ToggleWidgetBtn" Content="{loc:T 'Mostrar / ocultar piezas'}" Click="ToggleWidgetBtn_Click" Style="{StaticResource GlassSecondaryButtonStyle}" Margin="0,0,0,13"/>
+     <Border Height="1" Margin="0,0,0,12" Background="#222329"/>
+     <TextBlock Text="{loc:T 'Windows 11 / 10 · 64 bits'}" Foreground="#93A1B3" FontSize="11"/>
+     <TextBlock Text="{loc:T 'Local · Sin cuentas'}" Foreground="#93A1B3" FontSize="11"/>
+    </StackPanel>
+    <StackPanel x:Name="NavStack">
+     <Button Content="{loc:T 'Resumen'}" Tag="Overview" Style="{StaticResource MonitorNav}" Click="NavBtn_Click"/>
+     <Button Content="{loc:T 'Dispositivos'}" Tag="Devices" Style="{StaticResource MonitorNav}" Click="NavBtn_Click"/>
+     <Button Content="{loc:T 'Hardware PC'}" Tag="Hardware" Style="{StaticResource MonitorNav}" Click="NavBtn_Click"/>
+     <Button Content="{loc:T 'Barra y Widget'}" Tag="Taskbar" Style="{StaticResource MonitorNav}" Click="NavBtn_Click"/>
+     <Button Content="{loc:T 'Apariencia'}" Tag="Appearance" Style="{StaticResource MonitorNav}" Click="NavBtn_Click"/>
+     <Button Content="{loc:T 'Alertas y Ajustes'}" Tag="Alerts" Style="{StaticResource MonitorNav}" Click="NavBtn_Click"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1">
+   <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Border x:Name="TopBand" Background="#0B0D12" BorderThickness="0,0,0,1" BorderBrush="#222329" Padding="24,0">
+    <DockPanel VerticalAlignment="Center">
+     <Border DockPanel.Dock="Right" Background="#181820" BorderBrush="#25262E" BorderThickness="1" CornerRadius="8" Padding="10,5">
+      <TextBlock x:Name="TopStatusText" Text="Windows x64" Foreground="#AAB6C7" FontSize="11"/>
+     </Border>
+     <TextBlock x:Name="TopBreadcrumb" Text="{loc:T 'PinkTara Studio / Resumen'}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="13"/>
+    </DockPanel>
+   </Border>
+   <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="38,23,38,28">
+    <StackPanel x:Name="ContentHost" MaxWidth="1210"/>
+   </ScrollViewer>
+  </Grid>
+ </Grid>
+</Window>
